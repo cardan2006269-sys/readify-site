@@ -1,0 +1,463 @@
+/* 1. Global Styles */
+:root {
+    --deep-red: #8b0000;      /* Primary Red */
+    --rich-brown: #3e2723;    /* Dark Brown for text/footer */
+    --warm-tan: #efebe9;      /* Background Cream */
+    --accent-red: #d32f2f;    /* Hover Red */
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', serif; /* Use a clean font [cite: 58] */
+    background-color: var(--warm-tan);
+    color: var(--rich-brown);
+    line-height: 1.6;
+}
+
+/* 2. Navigation Bar (Flexbox) [cite: 59] */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--deep-red);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links {
+    list-style: none;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s; /* Smooth hover effect  */
+}
+
+.nav-links a:hover {
+    color: #ffcdd2; /* Light pink/red on hover */
+}
+
+/* 3. Hero Section (CSS Grid)  */
+.hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two equal columns  */
+    min-height: 400px;
+    background-color: #5d4037; /* Brown background for Hero */
+    color: white;
+    align-items: center;
+    padding: 40px;
+}
+
+.quote-container {
+    padding: 20px;
+    text-align: left; /* Quote on the left  */
+}
+
+#hero-quote {
+    font-size: 2rem;
+    font-style: italic;
+    border-left: 5px solid var(--deep-red);
+    padding-left: 15px;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hero-image img {
+   width: 100%;
+    height: auto;        
+    max-height: 400px;   
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.3);
+    transition: opacity 0.5s ease-in-out; 
+}
+
+/* 4. Featured Author Section */
+.featured-author {
+    padding: 60px 5%;
+    text-align: center;
+}
+
+#author-display {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+#author-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%; /* Circular image */
+    border: 5px solid var(--deep-red);
+    margin-bottom: 15px;
+}
+
+/* 5. Newsletter Footer [cite: 29] */
+footer {
+    background-color: var(--rich-brown);
+    color: white;
+    padding: 40px 5%;
+    text-align: center;
+}
+
+.newsletter input {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    width: 250px;
+}
+
+.newsletter button {
+    padding: 10px 20px;
+    background-color: var(--deep-red);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.newsletter button:hover {
+    background-color: var(--accent-red);
+}
+
+/* ==========================================
+    6. RESPONSIVE DESIGN (FIXED)
+   ========================================== */
+
+/* 1. DESKTOP VIEW (Screens 769px and LARGER) */
+@media (min-width: 769px) {
+    .menu-icon {
+        display: none !important; /* Hide hamburger on desktop */
+    }
+
+    .nav-links {
+        display: flex !important; /* Show links horizontally on desktop */
+        flex-direction: row;
+    }
+}
+
+/* 2. MOBILE VIEW (Screens 768px and SMALLER) */
+@media (max-width: 768px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
+
+    /* Create the Hamburger Lines */
+    .menu-icon {
+        display: block;
+        cursor: pointer;
+    }
+
+    .menu-icon span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: white; /* Hamburger lines are white to see them on deep-red */
+        margin: 5px 0;
+        border-radius: 2px;
+    }
+
+    /* THE HIDDEN STATE */
+    .nav-links {
+        display: none !important; /* This stops links from showing on home page */
+        flex-direction: column;
+        width: 100%;
+        background-color: var(--deep-red); /* Matches your navbar */
+        position: absolute;
+        top: 100%; /* Sits right under the navbar */
+        left: 0;
+        padding: 20px 0;
+        z-index: 1000;
+        text-align: center;
+    }
+
+    /* THE OPEN STATE (Triggered by JS) */
+    .nav-links.active {
+        display: flex !important;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+}
+
+/*Explorer page desgin*/
+
+/* Grid for Book Cards */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    padding: 40px 5%;
+}
+
+/* Individual Book Card  */
+.book-card {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.book-card:hover {
+    transform: translateY(-10px); /* Lift up effect [cite: 60] */
+}
+
+.book-card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+/* Modal Styling [cite: 33] */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 2000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    width: 60%;
+    border-radius: 10px;
+}
+
+/*tracker design page*/
+.tracker-container {
+    max-width: 500px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.tracker-form input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 20px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Progress Bar Styling */
+.progress-bar-bg {
+    background-color: #e0e0e0;
+    border-radius: 15px;
+    height: 25px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.progress-bar-fill {
+    background-color: #8b0000; /* Your deep red */
+    height: 100%;
+    width: 0%; /* Changed by JS */
+    border-radius: 15px;
+    transition: width 1s ease-in-out; /* Smooth animation */
+}
+
+/*Recommend page design*/
+.recommender-container {
+    text-align: center;
+    padding: 50px;
+}
+
+.selection-controls select {
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: 1px solid #8b0000;
+}
+
+#pick-button {
+    background-color: #8b0000;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s; /* Small animation when clicked */
+}
+
+#pick-button:active {
+    transform: scale(0.9); /* Button "shrinks" slightly when clicked */ 
+}
+
+/* This is a class you apply to your HTML element */
+.fade-in {
+    animation: fadeInOpacity 1s ease-in forwards;
+}
+
+/* This is the animation definition - it must be outside of .fade-in */
+@keyframes fadeInOpacity {
+    0% { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+
+/*flow page design*/
+/* Flow Page Container */
+.flow-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Sound Section Skin */
+.sound-box {
+    background-color: #f5f5f5; /* Light grey for contrast */
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 8px solid #8b0000; /* Red accent border */
+    margin-bottom: 40px;
+}
+
+.sound-box p {
+    font-style: italic;
+    color: #5d4037; /* Brown text */
+}
+
+/* Styled Button for Audio */
+.sound-box button {
+    background-color: #8b0000;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.sound-box button:hover {
+    background-color: #a52a2a; /* Lighter red on hover */
+    transform: scale(1.05); /* Slight grow effect */
+}
+
+/* Reading List Styling */
+.my-list {
+    text-align: left;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.my-list h3 {
+    border-bottom: 2px solid #5d4037;
+    padding-bottom: 10px;
+    color: #3e2723;
+}
+
+#displayList {
+    list-style: none;
+    padding: 0;
+}
+
+#displayList li {
+    background: #efebe9; /* Very light brown */
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 5px;
+    border-right: 4px solid #8b0000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flow-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.05); /* Light shadow box */
+    border-radius: 8px;
+}
+
+.book-pop {
+    width: 50px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    /* The Pop Animation */
+    animation: bookEntrance 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes bookEntrance {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/*Feedback padge design*/
+.feedback-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #3e2723; /* Brown */
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box; /* Ensures padding doesn't break width */
+}
+
+.error-msg {
+    color: #8b0000; /* Red */
+    font-size: 0.8rem;
+    display: block;
+    margin-top: 5px;
+}
+
+.success-message {
+    padding: 20px;
+    background-color: #f1f8e9;
+    color: #33691e;
+    border-radius: 10px;
+    text-align: center;
+}

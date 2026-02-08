@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readify</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="IMG/logo.png">
+</head>
+<body>
+     <header> 
+        <nav class="navbar">
+            <div class="logo">Readify</div> 
+             <div class="menu-icon" onclick="toggleMenu()">
+              <span></span>
+               <span></span>
+              <span></span>
+           </div> 
+            <ul class="nav-links">
+                 <li><a href="index.html">Home</a></li> 
+                 <li><a href="explorer.html">Explorer</a></li> 
+                 <li><a href="recommender.html">Recommender</a></li> 
+                <li><a href="tracker.html">Progress Tracker</a></li>
+                 <li><a href="flow.html">Flow</a></li> 
+                 <li><a href="feedback.html">Feedback</a></li> 
+                </ul> 
+                <div class="hamburger"> 
+                    <span></span> 
+                    <span></span> 
+                    <span></span> 
+                </div> 
+            </nav> 
+        </header>
+
+        <main>
+           <section class="recommender-container">
+              <h1>Find Your Next Read</h1>
+              <div class="selection-controls">
+                 <label for="genre-select">Choose a Genre:</label>
+                 <select id="genre-select">
+                     <option value="Fantasy">Fantasy</option>
+                     <option value="Fiction">Fiction</option>
+                 </select>
+
+                 <label for="length-select">Book Length:</label>
+                   <select id="length-select">
+                      <option value="short">Short</option>
+                      <option value="medium">Medium</option>
+                       <option value="long">Long</option>
+                  </select>
+
+                  <button id="pick-button" onclick="getRecommendation()">Pick a Book!</button>
+             </div>
+
+               <div id="recommendation-result" class="result-card">
+               </div>
+          </section>
+      </main>
+
+       <footer>
+          <div class="newsletter">
+             <h3>Join our Newsletter</h3>
+             <input type="email" id="news-email" placeholder="Enter your email">
+             <button onclick="saveEmail()">Subscribe</button>
+            </div>
+         <p>&copy; 2026 Readify. All rights reserved.</p>
+        </footer>
+
+        <script src="Js/recommender.js"></script>
+        <script src="Js/hamburger.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "title": "Fourth Wing",
+    "author": "Rebecca Yarros",
+    "genre": "Fantasy",
+    "image": "IMG/fourth.jpg",
+    "description": "Enter the world of Basgiath War College.",
+    "stats": {
+      "rating": "4.8",
+      "pages": "528",
+      "published": "2023"
+    },
+    "sequels": ["Iron Flame", "Onyx Storm"]
+  },
+
+   {  
+      "id": 2,
+     "title": "Powerless",
+        "author": "Lauren Roberts",
+        "genre": "Fantasy",
+        "image": "IMG/img3.jpg",
+        "description": "In the kingdom of Ilya, Elites have powers, and the Ordinaries are shunned. Paedyn Gray is an Ordinary posing as an Elite.",
+        "stats": {
+        "rating": "4.5/5",
+        "pages": "397",
+        "published": "2023"
+        },
+        "sequels":["Reckless","Fearless","Fearfull"]
+   },
+
+   {
+        "id":3,
+        "title": "A Good Girl's Guide to Murder",
+        "author": "Holly Jackson",
+        "genre": "Fiction",
+        "image": "IMG/good.jpg",
+        "description": "Pip Fitz-Amobi is determined to prove that the closed local murder case isn't as simple as everyone thinks.",
+        "stats": {
+        "rating": "4.7/5",
+        "pages": "448",
+        "published":"2019"
+        },
+        "sequels":[" Good Girl, Bad Blood","As Good As Dead"]
+    },
+
+    {
+    "id": 4,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "genre": "Fantasy",
+    "image": "IMG/hobbit.jpg",
+    "description": "A quiet hobbit is swept into an epic adventure.",
+    "stats": {
+      "rating": "4.9",
+      "pages": "310",
+      "published": "1937"
+    },
+    "sequels": ["The Lord of the Rings"]
+  },
+
+  {     
+        "id":5,
+        "title": "Dune",
+        "author": "Frank Herbert",
+        "genre": "Sci-Fi",
+        "image": "IMG/img5.jpg",
+        "description": "Set on the desert planet Arrakis, Dune is the story of the boy Paul Atreides, heir to a noble family tasked with ruling an inhospitable world.",
+        "stats":{
+        "rating": "4.3/5",
+        "pages": "896",
+        "published":"1965"
+        },
+        "sequels":["Dune Franchise"]
+    },
+
+
+    {  "id":6,
+        "title": "The Midnight Library",
+        "author": "Matt Haig",
+        "genre": "Fantasy",
+        "image": "IMG/mid.jpg",
+        "description": "Between life and death there is a library. When Nora Seed finds herself in the Midnight Library, she has a chance to make things right.",
+        "stats":{
+        "rating": "4.0",
+        "pages": "304",
+        "published":"2020"
+        }
+    }
+]

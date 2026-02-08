@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Readify</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="IMG/logo.png">
+</head>
+<body>
+     <header> 
+        <nav class="navbar"> 
+            <div class="logo">Readify</div> 
+             <div class="menu-icon" onclick="toggleMenu()">
+              <span></span>
+               <span></span>
+              <span></span>
+           </div>
+            <ul class="nav-links">
+                 <li><a href="index.html">Home</a></li> 
+                 <li><a href="explorer.html">Explorer</a></li> 
+                 <li><a href="recommender.html">Recommender</a></li> 
+                <li><a href="tracker.html">Progress Tracker</a></li>
+                 <li><a href="flow.html">Flow</a></li> 
+                 <li><a href="feedback.html">Feedback</a></li> 
+                </ul> 
+                <div class="hamburger"> 
+                    <span></span> 
+                    <span></span> 
+                    <span></span> 
+                </div> 
+            </nav> 
+        </header>
+
+     <main>
+           <section class="tracker-container">
+              <h1>Reading Progress Tracker</h1>
+              <div class="tracker-form">
+                 <label>Total Pages in Book:</label>
+                  <input type="number" id="totalPages" placeholder="e.g. 400">
+
+                  <label>Pages Read So Far:</label>
+                 <input type="number" id="pagesRead" placeholder="e.g. 150">
+
+                  <label>Average Pages Read per Day:</label>
+                  <input type="number" id="readingSpeed" placeholder="e.g. 20">
+
+                 <button onclick="calculateProgress()">Calculate & Save</button>
+             </div>
+
+             <div id="results" class="results-display" style="display:none;">
+                 <h3>Your Progress</h3>
+                 <p id="percentText"></p>
+                 <div class="progress-bar-bg">
+                     <div id="progressBarFill" class="progress-bar-fill"></div>
+                 </div>
+                 <p id="finishTime"></p>
+             </div>
+          </section>
+      </main>
+
+       <footer>
+          <div class="newsletter">
+             <h3>Join our Newsletter</h3>
+             <input type="email" id="news-email" placeholder="Enter your email">
+             <button onclick="saveEmail()">Subscribe</button>
+            </div>
+         <p>&copy; 2026 Readify. All rights reserved.</p>
+        </footer>
+
+        <script src="Js/tracker.js "></script>
+       <script src="Js/hamburger.js"></script>
+</body>
+</html>
